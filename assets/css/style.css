@@ -1,0 +1,62 @@
+/* Nick Latini — static portfolio. Minimal, photography-first. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  background: #f7f7f5;
+  color: #111;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: #111; text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+header { text-align: center; padding: 36px 16px 8px; }
+.logo img { display: block; margin: 0 auto; max-width: 190px; height: auto; }
+nav {
+  margin-top: 22px;
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 22px;
+  font-size: 13px; letter-spacing: .14em; text-transform: uppercase;
+}
+nav a { color: #444; padding: 4px 2px; }
+nav a:hover, nav a.active { color: #000; text-decoration: none; border-bottom: 1px solid #000; }
+nav a.ig { display: inline-flex; align-items: center; }
+nav a.ig img { display: block; }
+
+main { max-width: 1180px; margin: 0 auto; padding: 24px 20px 60px; }
+h1 {
+  text-align: center; font-size: 15px; font-weight: 400;
+  letter-spacing: .28em; text-transform: uppercase; color: #333;
+  margin: 10px 0 28px;
+}
+.intro { text-align: center; color: #555; font-size: 14px; margin: -14px 0 28px; }
+
+/* Masonry-style grid, mixed portrait/landscape */
+.grid { column-gap: 14px; column-count: 3; }
+@media (max-width: 900px) { .grid { column-count: 2; } }
+@media (max-width: 560px) { .grid { column-count: 1; } }
+.grid figure { break-inside: avoid; margin: 0 0 14px; }
+.grid img {
+  display: block; width: 100%; height: auto;
+  cursor: zoom-in; background: #e8e8e4;
+}
+
+footer { text-align: center; padding: 30px 16px 40px; color: #777; font-size: 12px; letter-spacing: .08em; }
+footer a { color: #777; }
+
+/* Lightbox */
+.lightbox {
+  position: fixed; inset: 0; z-index: 50;
+  background: rgba(10, 10, 10, .93);
+  display: none; align-items: center; justify-content: center;
+}
+.lightbox.open { display: flex; }
+.lightbox img { max-width: 92vw; max-height: 88vh; width: auto; height: auto; object-fit: contain; }
+.lightbox button {
+  position: absolute; background: none; border: 0; color: #fff;
+  font-size: 44px; line-height: 1; cursor: pointer; padding: 12px;
+  opacity: .85;
+}
+.lightbox button:hover { opacity: 1; }
+.lb-close { top: 8px; right: 18px; }
+.lb-prev { left: 10px; top: 50%; transform: translateY(-50%); }
+.lb-next { right: 10px; top: 50%; transform: translateY(-50%); }
